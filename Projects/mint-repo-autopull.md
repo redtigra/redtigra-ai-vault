@@ -49,3 +49,13 @@
 - `__pycache__/` и `*.pyc` добавлены в `.gitignore` `rh247-agents` (коммит `42facfb`):
   «local changes: 3» в логе pull были именно они.
 - Риск: скилл, запушенный с Windows, начинает работать на Mint в течение часа.
+
+## Скрипты хоста под git — 01.01.2027, 16:20
+
+- `maintenance.sh`, `run-task.sh` и `skills-linux` (`host-check` + README) перенесены в
+  `rh247-agents/hosts/mint/` (`bin/` и `skills/`). Коммиты `0ab9025` (как были) и `a613b83` (README).
+- На Mint `~/rh247/maintenance.sh`, `~/rh247/run-task.sh`, `~/rh247/skills-linux` — симлинки на клон.
+  Crontab и симлинк `~/.claude/skills/host-check` не менялись.
+- Оригиналы и `.bak` — в `~/rh247/archive/pre-git-20270101/`.
+- Проверено: `--pull-only` через симлинк прошёл, `host-check` работает, клон `dirty=0`.
+- Правка этих скриптов — коммит в `rh247-agents`, на Mint приходит ежечасным pull.
