@@ -58,7 +58,8 @@
   Crontab и симлинк `~/.claude/skills/host-check` не менялись.
 - Оригиналы и `.bak` — в `~/rh247/archive/pre-git-20270101/`.
 - Проверено: `--pull-only` через симлинк прошёл, `host-check` работает, клон `dirty=0`.
-- Правка этих скриптов — коммит в `rh247-agents`, на Mint приходит ежечасным pull.
+- Правка этих скриптов — через ветку и ревью, потом слияние в `main` (правило с 01.01.2027,
+  см. [[claude-config-cleanup]]); на Mint приходит ежечасным pull.
 
 ## save-skill и harden-skill на Mint — симлинки на канон — 01.01.2027, 16:24
 
@@ -79,4 +80,15 @@
 - Проверено: отказ для `handoff`, бэкап памяти и конфига, `scan.py`, `match_rule.py`,
   `git status` клона чистый.
 - Осталось: `handoff`, `takeover`, `teach`, `token-report`, `weekly-vault-report`,
-  `xlsx-info` на Mint — старые копии, не симлинки.
+  `xlsx-info` на Mint — старые копии, не симлинки. Разобрано ниже.
+
+## Старые копии скиллов на Mint — 01.01.2027, 16:45
+
+- `teach`, `token-report` совпадали с каноном, `xlsx-info` отставал (нет `--rows`, `--cols`).
+  Все три — теперь симлинки в клон. Проверено: запуск через симлинк, клон чистый. Codex на Mint
+  видит их через свои прежние симлинки.
+- `handoff`, `takeover`, `weekly-vault-report` оставлены копиями намеренно: канон стал тонкой
+  обёрткой с путями Windows (`C:/Users/RHL49/Documents/diaries/Protocols/...`), на Mint он
+  сломается. Чтобы перевести — обёртки должны брать путь из `agent-config.json`; это правка кода
+  через ветку и ревью.
+- Старые копии — `~/rh247/archive/pre-git-20270101/`. CLAUDE.md Mint обновлён, снимок `50b67b3`.
