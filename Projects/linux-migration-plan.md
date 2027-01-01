@@ -64,6 +64,8 @@
 - **OneDrive-пути** (`OneDrive - Remotehands 247 B.V\...`) → локальный/синхронизируемый эквивалент;
   решить, как папки Operations живут на Linux.
 - **Микрософт-специфика в `/mail`** (Graph API — кросс-платформенный, скорее ОК; проверить auth-флоу).
+  ✅ **Сделано 18.12.2026:** `/mail` работает на Mint по cron и пишет в OneDrive через Graph —
+  [[mail-on-mint-shared-inbox]] §0. `process-finance` упирается в SharePoint-скоупы (403), отложен.
 - `xlsx-info`, `search-docs` — python-only (openpyxl/pdfplumber/python-docx), скорее переносимы.
 Порядок и объём этого блока оценить отдельно, когда дойдёт.
 
