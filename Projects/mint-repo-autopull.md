@@ -15,7 +15,7 @@
 | 03:30 каждую ночь | `maintenance.sh` | снимок здоровья хоста + pull | `~/rh247/logs/maintenance-YYYYMMDD.log` |
 | :05 каждого часа | `maintenance.sh --pull-only` | только pull | `~/rh247/logs/pull-YYYYMMDD.log` |
 
-Репозитории: `diaries`, `redtigra-claude`, `redtigra-tools`, `redtigra-ai-vault`, `rh247-agents`.
+Репозитории: `diaries`, `redtigra-tools`, `redtigra-ai-vault`, `rh247-agents`.
 Только `git pull --ff-only`: без merge-коммитов, без push. При расхождении pull отказывается и пишет
 `PULL FAILED` в лог. Логи хранятся 30 дней.
 
@@ -30,6 +30,20 @@
 
 - AI vault «стоял на сентябрьском коммите» не из-за сбоя: новых коммитов с 14.09 не было.
   Ночной pull отрабатывал, логи за 31 день чистые.
-- `redtigra-claude` и `rh247-agents` на Mint — два клона одного репозитория на GitHub
-  (старое имя перенаправляется). Дубль; удалять — решение пользователя.
+- `redtigra-claude` и `rh247-agents` на Mint были двумя клонами одного репозитория на GitHub
+  (старое имя перенаправляется, вершины совпадали).
+
+## Дубль `redtigra-claude` убран — 01.01.2027
+
+- Клон был чистый: ни локальных и игнорируемых файлов, ни незапушенных коммитов, ни stash,
+  ни симлинков на него. Перенесён в `~/rh247/archive/redtigra-claude-20270101` (не удалён).
+- Ссылки переведены на `rh247-agents` / ключ `agents_repo`: `agent-config.json` (ключ
+  `redtigra_claude` удалён), `~/CLAUDE.md` хоста, 4 git-правила в `settings.json`,
+  `maintenance.sh`, `host-check` (код, SKILL.md, README `skills-linux`).
+- Локальный `save-skill` на Mint — своя копия, не симлинк: в нём заменён только ключ. Канонический
+  с `--home-config` записал бы CLAUDE.md и settings.json хоста Mint поверх виндовых в репозитории,
+  а `--memory` стёр бы из репозитория области памяти, которых на Mint нет.
+- `harden-skill/scan.py` узнаёт оба имени, как каноническая версия.
+- История (worklog, отчёты, старые заметки, `~/rh247/HANDOFF.md`) не правилась.
+- Копии правленых файлов — `*.bak-20270101` рядом с оригиналами.
 - Риск: скилл, запушенный с Windows, начинает работать на Mint в течение часа.
