@@ -59,6 +59,14 @@
 3. Unit переведён в режим демона; тест: процесс убит вручную → через 30 с служба поднялась сама.
 4. Перезагрузку машины не проверяли.
 
+## Проверка 01.01.2027, 17:19
+
+- `codex-remote.service` — `active (running)` с 13:15, в журнале `available for remote control as redtigra-mint`.
+- Linger — `yes`. sleep/suspend/hibernate/hybrid-sleep — `masked`.
+- Сессию с телефона в этой проверке не запускали.
+- Слушают только 22 (SSH), 139/445 (Samba), локальные 53 и 631. Порта Codex нет.
+- PDF для чтения: `Documents/outputs/codex-remote-mint/Codex-Remote-Mint-2027-01-01.pdf`.
+
 ## Suspend
 
 sleep/suspend/hibernate/hybrid-sleep замаскированы. Крышка ноутбука закрыта — logind пытается уснуть
