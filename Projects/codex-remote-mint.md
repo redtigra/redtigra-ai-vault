@@ -21,8 +21,10 @@
   там личные данные, и `claude` их не видит (права 750).
 - Вход — отдельный: `codex login --device-auth` под `claude`. `auth.json` от `redtigra` не копировался.
 - Служба: user-unit `codex-remote.service`, лежит в `rh247-agents/hosts/mint/systemd/`.
-  `Type=forking`, `ExecStart=codex remote-control start`, `ExecStop=... stop`, `Restart=always`,
-  `UMask=0077`. Linger включён — стартует после перезагрузки без входа.
+  `Type=forking`, `ExecStart=` обёртка `hosts/mint/bin/codex-remote-start.sh` (вызывает
+  `codex remote-control start` и пишет PID app-server в `%t/codex-remote.pid`), `PIDFile=` на него,
+  `ExecStop=codex remote-control stop`, `Restart=always`, `UMask=0077`. Linger включён — стартует
+  после перезагрузки без входа.
 - В приложении ChatGPT машина называется `redtigra-mint`.
 
 ## Паритет с Claude
@@ -40,8 +42,14 @@
 1. `--no-daemon` не создаёт управляющий сокет → `codex remote-control pair` падает. Нужен режим демона.
 2. `~/.codex` создался с правами 775 (umask 002 у `claude`) → app-server падал:
    «socket parent must be owned by the user or root…». Лечится `chmod -R go-rwx ~/.codex` и `UMask=0077`.
-3. pid-файл демона в JSON → `PIDFile=` в unit не годится. systemd сам находит главный процесс.
-4. Документация противоречива: страница remote-connections описывает настройку только из десктопного
+3. Демон — это два процесса: app-server и `pid-update-loop` (автообновление). При двух процессах
+   systemd не угадывает главный: app-server падал, а служба оставалась `active` — её держал
+   обновлятор (найдено аудитом 01.01). Собственный pid-файл демона в JSON, `PIDFile=` его не читает,
+   поэтому обёртка копирует PID в обычный файл. Тест: app-server убит → через 30 с служба
+   перезапущена целиком, связь `connected`. Коммит `6a3b42c`.
+4. Ручной `codex remote-control start` из SSH оставляет обновлятор в cgroup SSH-сессии, и
+   `remote-control stop` его не гасит. Запускать только через systemd.
+5. Документация противоречива: страница remote-connections описывает настройку только из десктопного
    приложения, справочник CLI — `remote-control start|stop|pair`.
 
 ## Запуск 01.01.2027
