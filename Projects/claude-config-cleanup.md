@@ -47,6 +47,20 @@
 **`save-skill`:** `--home-config` теперь зеркалит `~/.claude/docs` в `docs/` репо `rh247-agents`.
 Если папки нет (Mint), копия в репо не трогается.
 
+## Один файл правил на машину (добавлено 01.01.2027)
+
+- Правила машины живут в одном файле для обоих агентов: Windows — `~/CLAUDE.md`, Mint —
+  `/home/claude/CLAUDE.md`. `~/.codex/AGENTS.md` на обеих машинах только отсылает к нему и
+  перечисляет отличия для Codex.
+- Новое базовое правило в обоих `CLAUDE.md`: код в `rh247-agents`, который исполняется на Mint, —
+  через ветку и ревью, потом слияние в `main`. На Mint ветки не переключать в живом клоне —
+  отдельный клон или `git worktree`. Бэкапы и заметки — прямо в `main`. На Mint заодно убрана
+  фраза «commit and push from the clone at once», противоречившая правилу.
+- Дубль правила в памяти Claude удалён.
+- `save-skill --home-config` бэкапит `~/.codex/AGENTS.md`: Windows → `codex/AGENTS.md`,
+  Mint → `hosts/mint/codex/AGENTS.md`. Сделано по новому правилу: ветка, `/code-review`
+  (одно замечание — проверка на секреты и для `AGENTS.md`), слияние.
+
 ## Грабли
 
 1. Ни домашняя папка, ни `Documents` не git-репо — «закоммиченных» CLAUDE.md нет; `~/CLAUDE.md` живёт
@@ -67,4 +81,8 @@
 - Прежний `CLAUDE.md` — в `rh247-agents`, коммит `93da7fc`.
 - Настройки: удалить `defaultMode`, блоки `skillOverrides` и `enabledPlugins` в `~/.claude/settings.json`.
 
-Коммиты в `rh247-agents`: `661b1e4` (harden-skill, settings), `93da7fc` (save-skill), `c7a5fbe` (CLAUDE.md, docs, save-skill).
+Коммиты в `rh247-agents`: `661b1e4` (harden-skill, settings), `93da7fc` (save-skill), `c7a5fbe` (CLAUDE.md, docs, save-skill),
+`0dc47f5` (save-skill + AGENTS.md), `4f4316a` (Windows: правило в CLAUDE.md), `6659dd6` (Mint: правило в CLAUDE.md, AGENTS.md).
+
+Открыто: репо несимметрично — файлы Windows в корне, Mint в `hosts/mint/`. Перенос Windows в
+`hosts/windows/` — отдельной задачей, с планом и через ветку.
