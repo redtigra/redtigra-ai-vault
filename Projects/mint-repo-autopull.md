@@ -59,3 +59,24 @@
 - Оригиналы и `.bak` — в `~/rh247/archive/pre-git-20270101/`.
 - Проверено: `--pull-only` через симлинк прошёл, `host-check` работает, клон `dirty=0`.
 - Правка этих скриптов — коммит в `rh247-agents`, на Mint приходит ежечасным pull.
+
+## save-skill и harden-skill на Mint — симлинки на канон — 01.01.2027, 16:24
+
+- Локальные копии на Mint были старыми версиями канона, своих правок в них не было.
+  Перенесены в `~/rh247/archive/pre-git-20270101/{save-skill,harden-skill}-local`.
+- `copy_skill.py` (коммит `15f646f`): если в `agent-config.json` задан `paths.host_backup`,
+  `--memory` и `--home-config` пишут в эту папку, остальные режимы отклоняются (код 2).
+  На Windows ключа нет — поведение прежнее. На Mint `host_backup` = `.../rh247-agents/hosts/mint`.
+  Причина запрета: общие скиллы на Mint — симлинки в клон или старые копии; их зеркало
+  затёрло бы свежие версии с Windows.
+- Первый бэкап Mint: память (1 скоуп, 20 файлов), CLAUDE.md, settings.json — `9bad3d1`.
+  Проверено на секреты: нет.
+- `harden-skill` — симлинк на всю папку: файлы состояния в `.gitignore`, клон остаётся
+  чистым. Состояние Mint (`pending.json`, `scan-state.json`, `harden-events.jsonl`)
+  перенесено в папку клона.
+- CLAUDE.md на Mint: раздел о двух хостах переписан (`be531d4`). Было «после правки —
+  `/save-skill <name>`», теперь «общие скиллы не править на Mint».
+- Проверено: отказ для `handoff`, бэкап памяти и конфига, `scan.py`, `match_rule.py`,
+  `git status` клона чистый.
+- Осталось: `handoff`, `takeover`, `teach`, `token-report`, `weekly-vault-report`,
+  `xlsx-info` на Mint — старые копии, не симлинки.
