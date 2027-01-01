@@ -4,7 +4,7 @@
 **Статус:** 📋 СПРАВКА — только факты, без рекомендаций
 **Связано:** [[agent-supervisor]], [[codex-remote-mint]], [[claude-chat-bot-mint]], [[mint-repo-autopull]], [[mail-on-mint-shared-inbox]], [[linux-migration-plan]]
 
-PDF для чтения: `Documents/outputs/ai-infrastructure/AI-infrastructure-AS-IS-2027-01-01.pdf`.
+PDF для чтения: `Documents/outputs/ai-infrastructure/AI-infrastructure-AS-IS-2027-01-01-rev2.pdf`.
 
 Источник — живая конфигурация и следы работы: crontab, systemd, Планировщик Windows,
 `automation.toml` Codex, хуки, даты логов, подписи `Author:` в воклоге за декабрь.
