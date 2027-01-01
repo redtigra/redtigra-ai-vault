@@ -84,5 +84,5 @@
 Коммиты в `rh247-agents`: `661b1e4` (harden-skill, settings), `93da7fc` (save-skill), `c7a5fbe` (CLAUDE.md, docs, save-skill),
 `0dc47f5` (save-skill + AGENTS.md), `4f4316a` (Windows: правило в CLAUDE.md), `6659dd6` (Mint: правило в CLAUDE.md, AGENTS.md).
 
-Открыто: репо несимметрично — файлы Windows в корне, Mint в `hosts/mint/`. Перенос Windows в
-`hosts/windows/` — отдельной задачей, с планом и через ветку.
+Репо приведено к симметрии 01.01.2027: снимок Windows в `hosts/windows/` — см. [[rh247-agents-hosts-layout]].
+Пути к `CLAUDE.md`, `settings.json`, `docs/` в этой заметке — на момент записи, до переноса.
