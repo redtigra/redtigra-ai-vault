@@ -8,12 +8,12 @@ PDF для чтения: `Documents/outputs/ai-infrastructure/AI-infrastructure-
 
 Источник — живая конфигурация и следы работы: crontab, systemd, Планировщик Windows,
 `automation.toml` Codex, хуки, даты логов, подписи `Author:` в воклоге за декабрь.
-Личный контур не входит: inbox- и scan-боты с личным Google Drive, VIES/DPH-помощник,
-личный дневник, Saddles.
+Личный контур не входит: inbox-бот и скиллы inbox/scan с личным Google Drive,
+VIES/DPH-помощник, личный дневник, Saddles.
 
 ## 1. Компоненты и статус
 
-Статус: **И** — используется (след не старше 2 недель), **Ч** — частично, **П** — только план.
+Статус: **И** — используется (след в декабре 2026 или позже), **Ч** — частично, **П** — только план.
 
 | Компонент | Где | За что отвечает | Статус | Свидетельство |
 |---|---|---|---|---|
@@ -21,7 +21,7 @@ PDF для чтения: `Documents/outputs/ai-infrastructure/AI-infrastructure-
 | AI Collaboration Protocol + `Protocols/skills/*/PROCEDURE.md` | волт | Общие правила двух агентов; одна процедура на 10 парных скиллов | И | Читается обоими |
 | Claude Code | Windows | Дневная интерактивная работа: финансы, квоты, счета, письма, волт | И | Блоки `Author: Claude` почти каждый рабочий день |
 | Codex (десктоп) | Windows | Вечерние/недельные отчёты по расписанию, часть интерактивной работы, Growth Agent | И | Блоки `Author: Codex` 21:0x в будни |
-| Скиллы Claude | `~/.claude/skills` | 22 скилла: рабочие (mail, process-finance, generate-*, отчёты, nda-review…), служебные (save-skill, harden-skill) и личные inbox/scan | И | Логи скиллов обновлены 01.01 |
+| Скиллы Claude | `~/.claude/skills` | 21 скилл: рабочие (mail, process-finance, generate-*, отчёты, nda-review…), служебные (save-skill, harden-skill) и личные inbox/scan; `claude-chat` — код бота, не скилл | И | Логи скиллов обновлены 01.01 |
 | Обёртки Codex | `~/.codex/skills` | 10 парных + свои: daily-work-plan, outlook-triage ×2, ardeti-reconciliation | И | — |
 | Инструменты | `~/.claude/tools` | около 20 утилит: COM-отправка писем, tech_cards, worklog_clock, myday… | И | — |
 | Хуки Claude | `settings.json` | Разрешения git, запрет цепочек, лог промптов, Stop → harden scan | И | Сработали в этой сессии |
@@ -35,15 +35,14 @@ PDF для чтения: `Documents/outputs/ai-infrastructure/AI-infrastructure-
 | Дашборд «Мой день» | Windows, localhost:8790 | Просмотр реестра, отметки «Сделано / Stop» в очередь | И | Очередь 17.12, карточки 18.12 |
 | Maintenance / autopull | Mint, cron `claude` | ff-pull 4 клонов каждый час, снимок здоровья в 03:30 | И | `pull-20270101.log` 17:05 |
 | Codex Remote | Mint, systemd | Codex с Android через relay | И | Работает с 13:15 |
-| Claude chat-бот | Mint, systemd | Claude в Telegram, только чтение | Ч | Служба работает; сообщения не логируются — использование не проверить |
-| Growth Agent | `Documents/Growth-Agent` | Локальная CRM лидов, исследование покупателей | Ч | БД 01.01 12:36; MVP 1, без веб-коннектора по README |
-| harden-skill, режим скана | Windows | Авто-поиск промптов у скиллов | Ч | Последний скан 17.12, последнее исправление 12.08 |
+| Claude chat-бот | Mint, systemd | Claude в Telegram, только чтение | Ч | Служба работает; `bot.py` пишет в журнал только запуск и ошибки — использование не проверить |
+| Growth Agent | `Documents/Growth-Agent` | Локальная CRM лидов, поиск покупателей (только Codex) | И | БД 01.01 12:36; код шире README «MVP 1»: `crm`, `lead_flow`, `mail_bridge`; последний коммит 24.11 |
+| harden-skill, режим скана | Windows | Авто-поиск промптов у скиллов | Ч | Отметка скана стоит на 17.12, а лог промптов пополняется (01.01 19:41); последнее исправление 12.08 |
 | Финансовая сверка | process-finance | PO↔INV | Ч | Маржинальный вид не сделан |
-| `run-task.sh` | Mint | Headless-запуск Claude из cron | Ч | Скрипт есть, никто не вызывает, логов задач нет |
-| cron `redtigra` pull-diaries | Mint | Обновление старой копии волта | Ч | Скрипт по пути отсутствует, копия от июня 2026 |
+| `run-task.sh` | Mint | Headless-запуск Claude из cron | Ч | Скрипт есть; ни cron, ни таймеры systemd его не вызывают; логов задач нет |
+| cron `redtigra` pull-diaries | Mint | Обновление старой копии волта | Ч | Скрипта по пути нет; последний коммит копии 02.06.2026 |
 | Агент-супервайзер, шина задач | — | Раздача и перекрёстная проверка задач | П | Дизайн 23.12, шаг 1 ждёт «да» |
 | Переезд на Linux | — | Перенос работы с Windows | П | План «на будущее» |
-| Growth Agent MVP 2 | — | Веб-исследование, независимый критик | П | README |
 
 ## 2. Схема взаимодействия
 
@@ -55,7 +54,7 @@ PDF для чтения: `Documents/outputs/ai-infrastructure/AI-infrastructure-
   │ mail cron ─────────┼──►│ OneDrive finance-docs-to-sort   │
   │ Codex Remote       │   │   └► process-finance ──► Operations (клиенты)
   │ Claude chat-бот    │   │ Claude Code ◄─┐                  │
-  │ клоны репо (read)  │   │ Codex ◄───────┤ общие: волт,     │
+  │ клоны (без пуша)   │   │ Codex ◄───────┤ общие: волт,     │
   └─────────▲──────────┘   │ «Мой день» ───┘ PROCEDURE, скрипты│
             │ pull/час     └──────┬──────────────────────────┘
             │                     │ autosync / save-skill / push
@@ -69,7 +68,7 @@ PDF для чтения: `Documents/outputs/ai-infrastructure/AI-infrastructure-
 - **Контекст между агентами:** воклог с подписью `Author:`, реестр, карточки клиентов, `HANDOFF-*.md`. Прямого канала Claude ↔ Codex нет.
 - **Поведение:** одна процедура в волте, тонкие обёртки у каждого агента, скрипты в одной копии.
 - **Конфигурация:** Windows → `/save-skill` → GitHub → Mint тянет раз в час; скиллы на Mint — симлинки на клон.
-- **Состояние:** водяные знаки почты и Teams в домашних папках, SQLite у Growth Agent, своя память у каждого агента.
+- **Состояние:** водяной знак почты — на Mint (`/home/claude`), водяной знак Teams — на Windows (`~/.teams_watermark.json`), SQLite у Growth Agent, своя память у каждого агента.
 
 ## 4. Автоматизации и триггеры
 
@@ -113,3 +112,5 @@ PDF для чтения: `Documents/outputs/ai-infrastructure/AI-infrastructure-
 - Реальные сессии chat-бота и Codex Remote с телефона.
 - Причина пропуска отчётов 29–31.12.
 - Кто обновил БД Growth Agent сегодня: автоматизация или ручная сессия.
+- Что из плана MVP 2 Growth Agent уже сделано: README отстаёт от кода.
+- Почему скан harden-skill не продвигается после 17.12.
