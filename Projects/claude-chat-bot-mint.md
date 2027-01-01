@@ -18,7 +18,7 @@ Remote Control (`claude --remote-control`), терминал через ssh и T
   `SKILL.md` нет нарочно: это служба, а не скилл.
 - Служба: user-unit `rt-claude-chat-bot.service` (`Restart=always`), лежит в
   `hosts/mint/systemd/`.
-- Telegram: long polling через `getUpdates`.
+- Telegram: бот `@rt_mint_claude_bot` (id 9018370897, проверено `getMe` 01.01.2027), long polling через `getUpdates`.
 - Каждое сообщение → `claude -p ... --output-format json --resume <session_id>`, рабочая папка
   — домашняя, таймаут 20 минут. `session_id` сохраняется, поэтому разговор продолжается.
 - Авторизация Claude: тот же OAuth-токен, что у Inbox-бота (`~/.config/inbox-bot/claude-token`).
